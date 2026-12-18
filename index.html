@@ -114,15 +114,21 @@
     .header {
       background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
       color: white;
-      padding: 26px 34px;
+      padding: 22px 28px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 16px;
       border-bottom: 3.5px solid var(--accent);
     }
 
+    .header-left {
+      flex: 1;
+      min-width: 0;
+    }
+
     .header-left h1 {
-      font-size: 24pt;
+      font-size: 23pt;
       font-weight: 800;
       letter-spacing: -0.5px;
       color: #ffffff;
@@ -130,7 +136,7 @@
     }
 
     .header-left .title {
-      font-size: 10.5pt;
+      font-size: 10pt;
       font-weight: 600;
       color: #93c5fd;
       letter-spacing: 0.1px;
@@ -138,11 +144,13 @@
 
     .header-right {
       text-align: right;
-      font-size: 8.5pt;
+      font-size: 8.3pt;
       color: #cbd5e1;
       display: flex;
       flex-direction: column;
       gap: 4px;
+      flex-shrink: 0;
+      white-space: nowrap;
     }
 
     .header-right a {
@@ -165,33 +173,47 @@
       width: 32%;
       background-color: var(--bg-sidebar);
       border-right: 1px solid var(--border);
-      padding: 22px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
+      padding: 20px 16px;
+      display: block;
+    }
+
+    .sidebar > div {
+      margin-bottom: 16px;
+    }
+
+    .sidebar > div:last-child {
+      margin-bottom: 0;
     }
 
     .main-content {
       width: 68%;
-      padding: 22px 26px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
+      padding: 20px 24px;
+      display: block;
+    }
+
+    .main-content > section {
+      margin-bottom: 14px;
+    }
+
+    .main-content > section:last-child {
+      margin-bottom: 0;
     }
 
     /* Section Headings */
     .section-title {
-      font-size: 10pt;
+      font-size: 9.8pt;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.6px;
       color: var(--primary);
-      margin-bottom: 9px;
+      margin-bottom: 8px;
       display: flex;
       align-items: center;
       gap: 7px;
       border-bottom: 1.5px solid var(--border);
       padding-bottom: 4px;
+      break-after: avoid;
+      page-break-after: avoid;
     }
 
     .section-title::before {
@@ -228,13 +250,17 @@
 
     /* Experience */
     .timeline {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      display: block;
     }
 
     .job-item {
+      break-inside: avoid;
       page-break-inside: avoid;
+      margin-bottom: 12px;
+    }
+
+    .job-item:last-child {
+      margin-bottom: 0;
     }
 
     .job-header {
@@ -308,9 +334,11 @@
 
     /* Certifications */
     .cert-item {
-      margin-bottom: 7px;
+      margin-bottom: 6px;
       padding-bottom: 5px;
       border-bottom: 1px dashed #e2e8f0;
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
 
     .cert-item:last-child {
@@ -338,7 +366,9 @@
 
     /* Skills groups */
     .skills-group {
-      margin-bottom: 10px;
+      margin-bottom: 9px;
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
 
     .skills-group-title {
@@ -348,6 +378,8 @@
       color: var(--text-muted);
       margin-bottom: 4px;
       letter-spacing: 0.3px;
+      break-after: avoid;
+      page-break-after: avoid;
     }
 
     .pill-container {
@@ -492,6 +524,11 @@
     }
 
     /* Print Setup */
+    @page {
+      size: A4 portrait;
+      margin: 8mm;
+    }
+
     @media print {
       * {
         -webkit-print-color-adjust: exact !important;
@@ -510,23 +547,83 @@
         box-shadow: none !important;
         width: 100% !important;
         min-height: auto !important;
+        display: block !important;
       }
       .header {
+        padding: 18px 24px !important;
         background: #0f172a !important;
         background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%) !important;
         color: #ffffff !important;
       }
       .header-left h1 {
+        font-size: 21pt !important;
         color: #ffffff !important;
       }
       .header-left .title {
+        font-size: 9.5pt !important;
         color: #93c5fd !important;
       }
+      .header-right {
+        font-size: 8pt !important;
+      }
+      .content-wrapper {
+        display: block !important;
+      }
       .sidebar {
+        float: left;
+        width: 32% !important;
+        padding: 15px 14px !important;
         background-color: #f8fafc !important;
+        border-right: none !important;
+      }
+      .sidebar > div {
+        margin-bottom: 12px !important;
+      }
+      .sidebar-keep-together {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .main-content {
+        margin-left: 32% !important;
+        width: 68% !important;
+        padding: 15px 20px !important;
+        border-left: 1px solid var(--border) !important;
+      }
+      .main-content > section {
+        margin-bottom: 11px !important;
+      }
+      .section-title {
+        font-size: 9.4pt !important;
+        margin-bottom: 6px !important;
+        padding-bottom: 3px !important;
+      }
+      .about-text {
+        font-size: 8.4pt !important;
+        line-height: 1.42 !important;
       }
       .working-style {
         background-color: #eff6ff !important;
+        padding: 6px 10px !important;
+        font-size: 8pt !important;
+        line-height: 1.38 !important;
+        margin-top: 6px !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .job-item {
+        margin-bottom: 10px !important;
+      }
+      .job-title {
+        font-size: 9.4pt !important;
+      }
+      .job-company {
+        font-size: 8.4pt !important;
+        margin-bottom: 4px !important;
+      }
+      .job-bullets li {
+        font-size: 8.1pt !important;
+        line-height: 1.36 !important;
+        margin-bottom: 2.5px !important;
       }
       .job-dates {
         background: #eff6ff !important;
@@ -536,6 +633,20 @@
         background: #ecfdf5 !important;
         color: #047857 !important;
       }
+      .cert-item {
+        margin-bottom: 5px !important;
+        padding-bottom: 4px !important;
+      }
+      .cert-name {
+        font-size: 8.1pt !important;
+      }
+      .skills-group {
+        margin-bottom: 7px !important;
+      }
+      .pill {
+        font-size: 7.1pt !important;
+        padding: 1.5px 5px !important;
+      }
       .pill.highlight {
         background: #eff6ff !important;
         color: #1d4ed8 !important;
@@ -543,6 +654,19 @@
       .pill.strong {
         background: #f0fdf4 !important;
         color: #15803d !important;
+      }
+      .edu-item {
+        margin-bottom: 6px !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .earlier-table td {
+        padding: 2.5px 4px !important;
+        font-size: 7.8pt !important;
+      }
+      .earlier-table tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
       }
     }
 
@@ -954,7 +1078,7 @@
         </div>
 
         <!-- Education -->
-        <div>
+        <div class="sidebar-keep-together">
           <div class="section-title">Education</div>
           <div class="edu-item">
             <div class="edu-degree">Postgraduate Coursework in Computer Science</div>
@@ -971,7 +1095,7 @@
         </div>
 
         <!-- Languages -->
-        <div>
+        <div class="sidebar-keep-together">
           <div class="section-title">Languages</div>
           <div class="lang-item">
             <span class="lang-name">Portuguese</span>
